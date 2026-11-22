@@ -101,10 +101,12 @@ body {
 }
 
 .main-container {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
-  padding-top: 2.25rem;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-top: 2rem;
   padding-bottom: 7.5rem;
 }
 
