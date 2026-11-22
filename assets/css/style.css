@@ -1,62 +1,463 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+/* ==========================================================================
+   Göktuğ Oğuzaslan (@Jung1330) — Glassmorphism Personal Hub (JetBrains Mono)
+   ========================================================================== */
 
-:root{
-  --bg-overlay: rgba(0,0,0,0.55);
-  --accent: #00ff8a;
-  --muted: rgba(255,255,255,0.85);
-  --glass: rgba(255,255,255,0.04);
+:root {
+  --bg-dark: #06070d;
+  --glass-bg: rgba(14, 17, 29, 0.62);
+  --glass-bg-hover: rgba(24, 29, 48, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-strong: rgba(255, 255, 255, 0.22);
+
+  --text-main: #f3f6ff;
+  --text-muted: #9aa4c2;
+  --text-dim: #687394;
+
+  --neon-cyan: #00f0ff;
+  --neon-green: #1ed760;
+  --neon-purple: #a855f7;
+  --neon-pink: #ff3e9d;
+
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-glass: 0 16px 40px -8px rgba(0, 0, 0, 0.65);
+  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{
-  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  color:#fff;
-  background:#000;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.hero__bg{position:absolute;inset:0;background-image:url('../../doc/mains/LTP.jpg');background-size:cover;background-position:center;filter:saturate(.95) contrast(1);z-index:1}
-.hero__overlay{position:absolute;inset:0;background:var(--bg-overlay);z-index:2;backdrop-filter:blur(4px)}
-.hero__content{position:relative;z-index:3;padding:2rem;max-width:1100px;width:100%}
-
-.hero__title{font-size:clamp(2rem,6vw,4rem);font-weight:700;margin-bottom:.25rem;line-height:1}
-.hero__subtitle{color:var(--muted);margin-bottom:1.25rem;font-weight:400}
-
-/* animated gradient title */
-.hero__title{background:linear-gradient(90deg,#00ffd5,#00aaff,#ff6a9f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;background-size:300% 100%;animation:shift 6s linear infinite}
-@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-
-.links{display:flex;gap:.75rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:1.25rem}
-.btn--icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:var(--glass);color:var(--accent);border:1px solid rgba(255,255,255,0.06);font-size:1.15rem;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
-.btn--icon:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.5)}
-.btn--primary{padding:.5rem 1rem;border-radius:10px;background:linear-gradient(135deg,#00ffa2,#0077ff);color:#001;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
-
-.spotify-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin:1rem 0}
-.spotify-embed{width:100%;height:180px;border-radius:12px;border:none}
-
-@media (min-width:900px){
-  .spotify-grid{grid-template-columns:repeat(3,1fr)}
-  .spotify-embed{height:200px}
+html {
+  scroll-behavior: smooth;
 }
 
-@media (min-width:1200px){
-  .spotify-grid{grid-template-columns:repeat(4,1fr)}
-  .spotify-embed{height:220px}
+body {
+  font-family: var(--font-mono);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-.last-update{color:#ddd;font-size:.9rem;margin-top:.75rem}
+/* ==========================================================================
+   BACKGROUND (V1: LTP.jpg Image)
+   ========================================================================== */
 
-.toast{position:fixed;right:1rem;bottom:1rem;background:#111;color:#fff;padding:.75rem 1rem;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.5);transform:translateY(12px);opacity:0;transition:all .25s ease;pointer-events:none}
-.toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.bg-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
 
-/* Center sliding toast (for Discord) */
-.center-toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%) translateY(12px);opacity:0;background:rgba(0,0,0,0.88);color:#fff;padding:.9rem 1.2rem;border-radius:12px;z-index:9999;min-width:160px;text-align:center;font-weight:700;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
-.center-toast.show{opacity:1;transform:translate(-50%,-50%) translateY(0)}
+.bg-image {
+  position: absolute;
+  inset: -12px;
+  background-image: url('../../doc/mains/LTP.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05) contrast(1.05);
+  transform: scale(1.03);
+}
 
-@media (max-width:520px){
-  .hero__title{font-size:2rem}
-  .spotify-embed{height:220px}
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.55) 0%, rgba(5, 7, 13, 0.8) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   LAYOUT & COMMON GLASS COMPONENTS
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding-top: 2.25rem;
+  padding-bottom: 7.5rem;
+}
+
+.content-box {
+  padding: 1.5rem;
+}
+
+/* ==========================================================================
+   HERO & SOCIAL LINKS (Original Classic Layout + Modern Glass/Neon Theme)
+   ========================================================================== */
+
+.hero-classic {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-mono);
+  font-size: clamp(2.1rem, 6vw, 3.8rem);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #00ffd5, #00aaff, #ff6a9f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  background-size: 300% 100%;
+  animation: shift 6s linear infinite;
+}
+
+@keyframes shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-subtitle {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1.35rem;
+  font-weight: 500;
+}
+
+.links {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  color: #00ff8a;
+  border: 1px solid var(--glass-border-strong);
+  font-size: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn--icon:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 255, 138, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 16px rgba(0, 255, 138, 0.25);
+  color: #00ffd5;
+}
+
+/* ==========================================================================
+   SPOTIFY PLAYLISTS GRID (Inside Glass Box)
+   ========================================================================== */
+
+.spotify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.spotify-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.spotify-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(30, 215, 96, 0.45);
+}
+
+.spotify-embed {
+  width: 100%;
+  height: 352px;
+  border: none;
+  display: block;
+}
+
+/* ==========================================================================
+   GAMING TRACKERS (Inside Glass Box, Icon & Name Only)
+   ========================================================================== */
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.game-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.game-box:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(168, 85, 247, 0.45);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+}
+
+.game-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.game-title {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   FLOATING SPOTIFY NOW PLAYING WIDGET (Bottom-Right, Fixed on Scroll)
+   ========================================================================== */
+
+.spotify-floating-widget {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 950;
+  width: 340px;
+  max-width: calc(100vw - 2.5rem);
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 13, 22, 0.86);
+  border: 1px solid rgba(30, 215, 96, 0.32);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.spotify-floating-widget:hover {
+  transform: translateY(-2px);
+  border-color: rgba(30, 215, 96, 0.6);
+}
+
+.spotify-live-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.spotify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.spotify-badge i {
+  font-size: 0.95rem;
+}
+
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+  opacity: 0.35;
+}
+
+.equalizer.playing {
+  opacity: 1;
+}
+
+.equalizer span {
+  width: 2.5px;
+  height: 3px;
+  background: var(--neon-green);
+  border-radius: 2px;
+}
+
+.equalizer.playing span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+.equalizer.playing span:nth-child(2) { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; }
+.equalizer.playing span:nth-child(3) { animation: eqBounce 0.65s ease-in-out 0.3s infinite alternate; }
+.equalizer.playing span:nth-child(4) { animation: eqBounce 0.55s ease-in-out 0.1s infinite alternate; }
+
+@keyframes eqBounce {
+  0% { height: 3px; }
+  100% { height: 13px; }
+}
+
+.spotify-live-body {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.spotify-art-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.4);
+  display: block;
+}
+
+.spotify-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotify-track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.track-title:hover {
+  color: var(--neon-green);
+}
+
+.track-artist {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-progress-wrap {
+  margin-top: 0.45rem;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+  transition: width 0.5s linear;
+}
+
+.progress-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.75rem;
+  transform: translate(-50%, 16px);
+  background: rgba(14, 17, 29, 0.92);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2000;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 600px) {
+  .hero-card,
+  .content-box {
+    padding: 1.25rem;
+  }
+  .spotify-floating-widget {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: calc(100vw - 1.5rem);
+  }
 }

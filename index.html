@@ -1,43 +1,157 @@
 <!DOCTYPE html>
 <html lang="tr">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width,initial-scale=1" />
-		<title>Göktuğ Oğuzaslan — My Life</title>
-		<link rel="icon" href="doc/mains/icon.ico" />
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-		<link rel="stylesheet" href="assets/css/style.css" />
-	</head>
-	<body>
-		<main class="hero">
-			<div class="hero__bg" role="img" aria-label="Arka plan görsel"></div>
-			<div class="hero__overlay"></div>
-			<div class="hero__content container">
-				<h1 class="hero__title">Göktuğ Oğuzaslan</h1>
-				<p class="hero__subtitle">Music · Games · Projects</p>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Göktuğ Oğuzaslan (@Jung1330)" />
+  <title>Me</title>
+  <link rel="icon" href="doc/mains/icon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Background Layer (V1: LTP.jpg) -->
+  <div class="bg-wrapper" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+  </div>
 
-				<div class="links" role="navigation" aria-label="Sosyal bağlantılar">
-					<button class="btn--icon" data-copy="Jung1330#1330" aria-label="Discord'u kopyala" title="Discord'u kopyala"><i class="fab fa-discord"></i></button>
-					<a class="btn--icon" href="https://github.com/Jung1330" target="_blank" rel="noopener noreferrer" aria-label="Github Jung1330"><i class="fab fa-github"></i></a>
-					<a class="btn--icon" href="https://github.com/GoktugOguzaslan" target="_blank" rel="noopener noreferrer" aria-label="Github GoktugOguzaslan"><i class="fab fa-github"></i></a>
-					<a class="btn--icon" href="https://www.instagram.com/goktug.oguzaslan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-					<a class="btn--icon" href="https://open.spotify.com/user/wrqmtfc26w5wruh2lydkuy85x" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
-					<a class="btn--icon" href="https://steamcommunity.com/id/Jung1330/" target="_blank" rel="noopener noreferrer" aria-label="Steam"><i class="fab fa-steam"></i></a>
-          <a class="btn--icon" href="games.html" aria-label="Games"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></a>
-				</div>
+  <main class="main-container container">
+    <!-- HERO & SOCIAL SECTION (Original Clean Layout with Modern Theme) -->
+    <section class="hero-classic">
+      <h1 class="hero-title">Göktuğ Oğuzaslan</h1>
+      <p class="hero-subtitle">@Jung1330</p>
 
-				<section class="spotify-grid" aria-label="Spotify çalma listeleri">
-					<iframe class="spotify-embed" src="https://open.spotify.com/embed/playlist/42vPjKlnibskf6Qb76Dqfk" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-					<iframe class="spotify-embed" src="https://open.spotify.com/embed/playlist/3jCRm3oNKbCxKJcwx1tplQ" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-					<iframe class="spotify-embed" src="https://open.spotify.com/embed/playlist/0D0hMd4408oBW0Zlkbeh1A" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-					<iframe class="spotify-embed" src="https://open.spotify.com/embed/playlist/5VMlkUTbyqNtoLDyYQyYjC" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-				</section>
+      <div class="links" role="navigation" aria-label="Sosyal bağlantılar">
+        <button type="button" class="btn--icon" data-copy="jung1330" data-label="Discord" aria-label="Discord'u kopyala" title="Discord: Jung1330">
+          <i class="fa-brands fa-discord"></i>
+        </button>
+        <a class="btn--icon" href="https://github.com/Jung1330" target="_blank" rel="noopener noreferrer" aria-label="GitHub Jung1330" title="GitHub: Jung1330">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a class="btn--icon" href="https://github.com/GoktugOguzaslan" target="_blank" rel="noopener noreferrer" aria-label="GitHub GoktugOguzaslan" title="GitHub: GoktugOguzaslan">
+          <i class="fa-brands fa-github-alt"></i>
+        </a>
+        <a class="btn--icon" href="https://open.spotify.com/user/wrqmtfc26w5wruh2lydkuy85x" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+          <i class="fa-brands fa-spotify"></i>
+        </a>
+        <a class="btn--icon" href="https://steamcommunity.com/id/Jung1330/" target="_blank" rel="noopener noreferrer" aria-label="Steam" title="Steam: Jung1330">
+          <i class="fa-brands fa-steam"></i>
+        </a>
+      </div>
+    </section>
 
-			</div>
-		</main>
+    <!-- SPOTIFY PLAYLISTS BOX (Glass Box Kept, No Extra Header Text) -->
+    <section class="content-box glass-panel" aria-label="Spotify Çalma Listeleri">
+      <div class="spotify-grid">
+        <div class="spotify-card">
+          <iframe
+            class="spotify-embed"
+            src="https://open.spotify.com/embed/playlist/42vPjKlnibskf6Qb76Dqfk?utm_source=generator&theme=0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify Çalma Listesi 1"
+          ></iframe>
+        </div>
+        <div class="spotify-card">
+          <iframe
+            class="spotify-embed"
+            src="https://open.spotify.com/embed/playlist/3jCRm3oNKbCxKJcwx1tplQ?utm_source=generator&theme=0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify Çalma Listesi 2"
+          ></iframe>
+        </div>
+        <div class="spotify-card">
+          <iframe
+            class="spotify-embed"
+            src="https://open.spotify.com/embed/playlist/0D0hMd4408oBW0Zlkbeh1A?utm_source=generator&theme=0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify Çalma Listesi 3"
+          ></iframe>
+        </div>
+        <div class="spotify-card">
+          <iframe
+            class="spotify-embed"
+            src="https://open.spotify.com/embed/playlist/5VMlkUTbyqNtoLDyYQyYjC?utm_source=generator&theme=0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify Çalma Listesi 4"
+          ></iframe>
+        </div>
+      </div>
+    </section>
 
-		<div id="center-toast" class="center-toast" aria-hidden="true"></div>
-		<div id="toast" class="toast" aria-hidden="true"></div>
-		<script src="assets/js/main.js" defer></script>
-	</body>
+    <!-- GAMING TRACKERS BOX (Glass Box Kept, Only Game Icon & Name) -->
+    <section class="content-box glass-panel" id="games" aria-label="Oyun Profilleri">
+      <div class="games-grid">
+        <a href="https://www.leagueofgraphs.com/tr/summoner/tr/Jung1330-1330" target="_blank" rel="noopener noreferrer" class="game-box">
+          <img src="doc/icons/LoL.ico" alt="League of Legends" class="game-icon" />
+          <span class="game-title">Jung1330#1330</span>
+        </a>
+
+        <a href="https://r6.tracker.network/profile/id/c7edffec-b65d-40e3-9ddd-3a0eda7583ae" target="_blank" rel="noopener noreferrer" class="game-box">
+          <img src="doc/icons/R6.ico" alt="Rainbow Six Siege" class="game-icon" />
+          <span class="game-title">HeOnlyPlayKali</span>
+        </a>
+
+        <a href="https://warthunder.com/en/community/userinfo/?nick=Jung1330" target="_blank" rel="noopener noreferrer" class="game-box">
+          <img src="doc/icons/WT.ico" alt="War Thunder" class="game-icon" />
+          <span class="game-title">Jung1330</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING SPOTIFY NOW PLAYING WIDGET (Bottom-Right, follows scroll) -->
+  <aside class="spotify-floating-widget glass-panel" aria-label="Spotify Anlık Dinlenen Şarkı">
+    <div class="spotify-live-header">
+      <div class="spotify-badge">
+        <i class="fa-brands fa-spotify"></i>
+        <span id="spotify-status-text">Spotify</span>
+      </div>
+      <div class="equalizer" id="spotify-eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="spotify-live-body">
+      <a id="spotify-open-link" href="https://open.spotify.com/user/wrqmtfc26w5wruh2lydkuy85x" target="_blank" rel="noopener noreferrer" class="spotify-art-wrap" title="Spotify'da Aç">
+        <img
+          id="spotify-album-art"
+          src="doc/mains/icon.ico"
+          alt="Albüm Kapağı"
+          class="spotify-art"
+        />
+      </a>
+      <div class="spotify-track-info">
+        <a id="spotify-track-name" href="https://open.spotify.com/user/wrqmtfc26w5wruh2lydkuy85x" target="_blank" rel="noopener noreferrer" class="track-title">
+          Yükleniyor...
+        </a>
+        <p id="spotify-artist-name" class="track-artist">
+          Spotify
+        </p>
+
+        <div class="track-progress-wrap">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="spotify-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-times">
+            <span id="spotify-time-current">0:00</span>
+            <span id="spotify-time-total">0:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
 </html>
